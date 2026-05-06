@@ -12,7 +12,7 @@ import java.util.Map;
 public class Main {
 
     public static void main(String[] args) {
-        // Générer les données de test
+        // 10 pour tester et 1000
         List<Trip> trips = TripFactory.generateTrips(1000);
 
         // init
@@ -60,10 +60,15 @@ public class Main {
         System.out.println("Top 10 trajets chers: " + top10.size() + " trajets");
         if (!top10.isEmpty()) {
             System.out.println("Le plus cher: " + String.format("%.2f€", top10.get(0).price()));
+
+            System.out.println("\nDétail des 10 trajets:");
+            top10.forEach(trip ->
+                    System.out.println("  " + String.format("%.2f€", trip.price()) + " - " + trip.city())
+            );
         }
 
         partie3.bestTrip(trips).ifPresent(trip ->
-                System.out.println("Meilleur trajet: Note = " + trip.rating() + "/5")
+                System.out.println("Meilleur trajet: Note = " + trip.rating() + " /5")
         );
 
         // PARTIE 4
@@ -86,11 +91,8 @@ public class Main {
         System.out.println("Trajets par ville (parallèle): " + cityCountPar);
 
         long premiumCount = partie4.premiumTripsParallel(trips).size();
-        System.out.println("Trajets premium (>30€, >4★) parallèle: " + premiumCount);
+        System.out.println("Trajets premium (>30€, >4) parallèle: " + premiumCount);
 
-        // RESUMER
-        System.out.println("Resumer");
-        System.out.println("Total trajets traités: " + trips.size());
-        System.out.println("Différence temps (séq vs par): " + (timeSeq - timePar) + "ms");
+
     }
 }

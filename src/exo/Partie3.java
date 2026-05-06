@@ -9,12 +9,12 @@ import java.util.stream.Collectors;
 
 public class Partie3 {
 
-    //  COMPARATEURS
+    //  COMPARATEURS (exo 9)
     private final Comparator<Trip> byPrice =
             Comparator.comparingDouble(Trip::price).reversed();
 
     private final Comparator<Trip> byRating =
-            Comparator.comparingDouble(Trip::rating).reversed();
+            Comparator.comparingDouble(Trip::rating);
 
     // EXERCICES
 
@@ -32,15 +32,4 @@ public class Partie3 {
                 .max(byRating);
     }
 
-
-    // exo 9: Retourne le comparateur pour prix
-    public Comparator<Trip> getByPrice() {
-        return byPrice;
-    }
-
-
-    // exo 9: Retourne le comparateur pour rating
-    public Comparator<Trip> getByRating() {
-        return byRating;
-    }
 }
